@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>GitHub Onboarding Journey — 5 Clicks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#16202b; --muted:#5a6a7a; --line:#d7dee6;
+  --navy:#0d1622; --navy2:#16263a; --green:#178a3c; --green-d:#126e30; --green-soft:#e5f4e9;
+  --amber:#fff4d6; --amber-line:#e3b93e; --amber-ink:#6b5200;
+  --blue:#1458b8; --blue-soft:#e8f0fc; --red:#b3261e; --radius:16px;
+  --shadow:0 2px 10px rgba(13,22,34,.08),0 12px 32px rgba(13,22,34,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1017;--card:#151e2a;--ink:#e9eff6;--muted:#9db0c3;--line:#2a3a4d;
+  --green-soft:#12301d;--amber:#332a0d;--amber-line:#a8862a;--amber-ink:#f2d98c;
+  --blue:#6ea8f2;--blue-soft:#16283f;--shadow:0 2px 10px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Public Sans","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:18px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo","Noto Sans TC",system-ui,sans-serif;line-height:1.18;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+
+/* ---------- header ---------- */
+header{background:linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#f2f6fb}
+.head-in{max-width:880px;margin:0 auto;padding:18px 16px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.02em}
+.brand svg{flex:none}
+.lang{display:flex;flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#dbe7f4;border-radius:999px;padding:9px 18px;min-height:42px;font-weight:700;font-size:16px;white-space:nowrap}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+header h1{font-size:clamp(30px,6vw,46px);font-weight:800;max-width:16em}
+header h1 .hl{color:#5fd08a}
+.sub{margin:14px 0 0;font-size:19px;color:#c8d7e8;max-width:38em}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;color:#e7eff8}
+
+/* ---------- privacy + price ---------- */
+.privacy{margin-top:-18px;background:var(--card);border:2px solid var(--green);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 22px;display:flex;gap:16px;position:relative}
+.privacy .shield{flex:none;width:52px;height:52px;border-radius:14px;background:var(--green-soft);
+  display:grid;place-items:center;color:var(--green)}
+.privacy h2{font-size:21px;margin-bottom:6px}
+.privacy p{margin:0;color:var(--muted);font-size:17px}
+.privacy strong{color:var(--ink)}
+.never{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.never span{background:var(--green-soft);color:var(--ink);border-radius:8px;padding:4px 11px;font-size:15px;font-weight:600}
+.never span::before{content:"✕ ";color:var(--red);font-weight:800}
+.price{margin-top:14px;background:var(--blue-soft);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 22px;font-size:17px}
+.price strong{font-size:19px}
+
+/* ---------- path selector ---------- */
+.path{margin-top:26px}
+.path h2{font-size:22px;margin-bottom:12px}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path-btn{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+  padding:18px;min-height:96px;display:flex;gap:14px;align-items:flex-start}
+.path-btn .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.path-btn b{display:block;font-size:19px}
+.path-btn small{color:var(--muted);font-size:15px;line-height:1.4;display:block;margin-top:3px}
+.path-btn[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+.path-btn[aria-pressed="true"] .ic{background:var(--green-soft);color:var(--green)}
+
+/* ---------- progress ---------- */
+.progress{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 8px;box-shadow:var(--shadow)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:20%;background:var(--green);border-radius:99px;transition:width .35s ease}
+.steps-nav{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps-nav button{width:100%;background:none;border:0;padding:6px 2px 12px;min-height:64px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3}
+.dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);
+  display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--muted);flex:none}
+li.current button{color:var(--ink)}
+li.current .dot{border-color:var(--green);background:var(--green);color:#fff}
+li.done button{color:var(--green)}
+li.done .dot{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+
+/* ---------- step panels ---------- */
+.panel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 24px}
+.panel[hidden]{display:none}
+.kicker{font-size:15px;font-weight:700;color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.panel h2{font-size:clamp(24px,4.5vw,31px);margin-bottom:10px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:18px}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;
+  background:var(--green);color:#fff;border:0;border-radius:14px;font-size:20px;font-weight:800;
+  text-decoration:none;padding:14px 20px;text-align:center}
+.big-btn:hover{background:var(--green-d)}
+.big-btn.blue{background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.big-btn.blue{color:#0b1017}}
+.ghost-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 20px;
+  font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
+.ghost-btn:hover{border-color:var(--muted)}
+.nav-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.nav-row .big-btn{flex:1;min-width:200px}
+.tick{display:flex;gap:13px;align-items:flex-start;background:var(--green-soft);border-radius:12px;
+  padding:16px 18px;margin-top:18px;cursor:pointer;font-weight:600}
+.tick input{width:28px;height:28px;flex:none;margin-top:1px;accent-color:var(--green)}
+.warn{background:var(--amber);border:1px solid var(--amber-line);color:var(--amber-ink);
+  border-radius:12px;padding:15px 18px;margin-top:18px;font-size:17px}
+.warn b{color:inherit}
+ol.how{margin:0 0 20px;padding-left:26px}
+ol.how li{margin-bottom:11px}
+ol.how li::marker{font-weight:800;color:var(--green)}
+code{background:var(--blue-soft);border-radius:6px;padding:1px 8px;font-size:.92em;word-break:break-all}
+.note{color:var(--muted);font-size:16px;margin-top:14px}
+.err{color:var(--red);font-weight:700;margin-top:10px;display:none}
+.err.show{display:block}
+
+/* username */
+.user-row{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.user-row:focus-within{border-color:var(--green)}
+.user-row .prefix{display:flex;align-items:center;padding:0 6px 0 16px;color:var(--muted);font-weight:600;white-space:nowrap}
+.user-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:16px 14px 16px 2px;font-size:19px;font-weight:700}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.tip{background:var(--bg);border-radius:12px;padding:13px 16px;font-size:16px}
+.tip b{display:block;margin-bottom:2px}
+
+/* form */
+fieldset{border:0;margin:0 0 8px;padding:0}
+legend{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:800;font-size:19px;padding:22px 0 4px}
+.field{margin-top:16px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field .hint{color:var(--muted);font-weight:400;font-size:15px;display:block;margin-top:2px}
+.field input[type=text],.field textarea{width:100%;border:2px solid var(--line);border-radius:12px;
+  background:var(--card);padding:14px 16px;font-size:18px;outline:0}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus{border-color:var(--green)}
+.form-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.form-tools .ghost-btn{min-height:48px;font-size:16px;padding:8px 16px}
+.local-note{display:flex;gap:10px;background:var(--blue-soft);border-radius:12px;padding:14px 18px;font-size:16.5px;margin-bottom:6px}
+.local-note svg{flex:none;margin-top:3px;color:var(--blue)}
+
+/* preview */
+.preview{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card)}
+.preview h3{font-size:28px}
+.preview .head-line{font-size:19px;color:var(--muted);margin:6px 0 0}
+.preview h4{font-size:17px;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);
+  font-family:"Archivo","Noto Sans TC",sans-serif}
+.preview p,.preview li{font-size:17px}
+.preview ul{margin:6px 0;padding-left:22px}
+.preview .meta{margin-top:12px;font-size:16px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:24px 0 0;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:10px 10px 0 0;
+  padding:11px 18px;min-height:50px;font-weight:800;font-size:16px;border-bottom:0}
+.tabs button[aria-selected="true"]{border-color:var(--green);background:var(--green-soft)}
+.codebox{width:100%;min-height:300px;border:2px solid var(--line);border-radius:0 12px 12px 12px;
+  padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;
+  line-height:1.55;background:var(--bg);color:var(--ink);resize:vertical}
+.doc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.doc-actions .ghost-btn{flex:1;min-width:160px}
+.copied{color:var(--green);font-weight:800;align-self:center;display:none}
+.copied.show{display:inline}
+
+/* privacy checklist */
+.check-list{list-style:none;margin:14px 0 0;padding:0}
+.check-list li{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.check-list li:last-child{border-bottom:0}
+.check-list .x{flex:none;width:27px;height:27px;border-radius:50%;background:#fbe9e7;color:var(--red);
+  display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:2px}
+@media (prefers-color-scheme:dark){.check-list .x{background:#3d1714}}
+
+/* publish */
+.repo-name{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px dashed var(--green);
+  border-radius:12px;padding:15px 18px;margin:14px 0;flex-wrap:wrap}
+.repo-name code{font-size:21px;font-weight:800;background:none;padding:0}
+.repo-name .ghost-btn{min-height:46px;margin-left:auto;font-size:15.5px;padding:7px 15px}
+.done-box{text-align:center;background:var(--green-soft);border-radius:14px;padding:24px 18px;margin-top:22px}
+.done-box .big-check{width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;margin:0 auto 12px}
+.done-box h3{font-size:24px;margin-bottom:6px}
+.done-box p{margin:0;color:var(--muted)}
+
+/* help + footer */
+.help{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px}
+.help h2{font-size:22px;margin-bottom:8px}
+.help p{color:var(--muted);margin:0 0 16px}
+.help-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wa-btn{background:#1faa55;color:#fff;border:0;border-radius:14px;min-height:60px;font-size:18px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:12px}
+.mail-btn{background:var(--navy);color:#fff;border:0;border-radius:14px;min-height:60px;font-size:18px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:12px;word-break:break-all}
+footer{text-align:center;color:var(--muted);font-size:16px;margin-top:28px;line-height:1.7}
+
+@media (max-width:620px){
+  body{font-size:17px}
+  .topbar{flex-wrap:wrap}
+  .brand{font-size:15px}
+  .lang button{padding:8px 13px;font-size:15px}
+  .path-grid,.tips,.help-btns{grid-template-columns:1fr}
+  .panel{padding:22px 18px}
+  .privacy{flex-direction:column;gap:12px;padding:18px}
+  .steps-nav button{font-size:12.5px}
+  .dot{width:34px;height:34px;font-size:15px}
+  .nav-row .big-btn{min-width:100%}
+  .nav-row .ghost-btn{width:100%}
+  .user-row .prefix{padding-left:12px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span data-i18n="brand">GitHub Onboarding Journey</span>
+      </div>
+      <div class="lang" role="group" aria-label="Language / 語言">
+        <button type="button" id="lang-en" aria-pressed="true">English</button>
+        <button type="button" id="lang-zh" aria-pressed="false">繁體中文</button>
+      </div>
+    </div>
+    <h1><span data-i18n="h1a">Your GitHub profile &amp; CV,</span> <span class="hl" data-i18n="h1b">in 5 simple clicks.</span></h1>
+    <p class="sub" data-i18n="sub">For individuals of any age and SMEs who want a public profile for digital marketing in the AI era. No coding needed — just follow the buttons, one step at a time.</p>
+    <div class="pills">
+      <span class="pill" data-i18n="pill1">✓ No coding</span>
+      <span class="pill" data-i18n="pill2">✓ Any age welcome</span>
+      <span class="pill" data-i18n="pill3">✓ Personal or SME</span>
+      <span class="pill" data-i18n="pill4">✓ About 10 minutes</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Privacy rule, front and centre -->
+  <section class="privacy" aria-labelledby="privacy-h">
+    <div class="shield">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+    </div>
+    <div>
+      <h2 id="privacy-h" data-i18n="privacyH">Your private information stays with you</h2>
+      <p data-i18n="privacyP">The organiser never asks for, sees, or touches your email, password, or any private details. You type those <strong>only on GitHub's own website</strong> (github.com). This page only ever asks for information you choose to make public.</p>
+      <div class="never" aria-label="Never send these">
+        <span data-i18n="never1">Password</span>
+        <span data-i18n="never2">One-time codes (OTP)</span>
+        <span data-i18n="never3">Recovery codes</span>
+        <span data-i18n="never4">ID / passport</span>
+        <span data-i18n="never5">Payment details</span>
+        <span data-i18n="never6">Private email</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="price">
+    <strong data-i18n="priceH">No charge to subscribe and join the community.</strong>
+    <span data-i18n="priceP">Only if you want to explore more in the future would there be a charge — always confirmed with you first.</span>
+  </div>
+
+  <!-- Path -->
+  <section class="path" aria-labelledby="path-h">
+    <h2 id="path-h" data-i18n="pathH">Who is this profile for?</h2>
+    <div class="path-grid">
+      <button type="button" class="path-btn" id="path-personal" aria-pressed="true">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+        <span><b data-i18n="pathPersonal">Personal profile + CV</b>
+        <small data-i18n="pathPersonalD">Your experience, education, skills and achievements — a public CV you can share by link.</small></span>
+      </button>
+      <button type="button" class="path-btn" id="path-sme" aria-pressed="false">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9.5 21v-5h5v5M9 10h.01M15 10h.01M12 13h.01"/></svg></span>
+        <span><b data-i18n="pathSme">SME company profile</b>
+        <small data-i18n="pathSmeD">Your company story, services, offerings and credentials — a public page for customers.</small></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Progress checklist -->
+  <nav class="progress" aria-label="Progress">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <ol class="steps-nav" id="steps-nav"></ol>
+  </nav>
+
+  <!-- STEP 1 -->
+  <section class="panel" id="panel-1">
+    <div class="kicker" data-i18n="stepOf1">Step 1 of 5</div>
+    <h2 data-i18n="s1H">Create your own GitHub account</h2>
+    <p class="lead" data-i18n="s1Lead">The button below opens GitHub's official sign-up page in a new tab. Everything private is typed there — never on this page, and never sent to us.</p>
+    <ol class="how">
+      <li data-i18n="s1a">On GitHub, enter <b>your own email</b> and create <b>your own password</b>.</li>
+      <li data-i18n="s1b">Choose a username (Step 2 helps you pick a good one).</li>
+      <li data-i18n="s1c">GitHub emails you a verification code — type it <b>only into GitHub</b> to verify your email.</li>
+      <li data-i18n="s1d">Then come back to this tab and continue to Step 2.</li>
+    </ol>
+    <a class="big-btn" href="https://github.com/signup" target="_blank" rel="noopener">
+      <span data-i18n="s1Btn">Open GitHub sign-up</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="note">github.com/signup</p>
+    <label class="tick"><input type="checkbox" id="tick1">
+      <span data-i18n="s1Tick">Done — I created my account and verified my email on GitHub.</span></label>
+    <p class="note" data-i18n="s1Already">Already have a GitHub account? Tick the box and go straight to Step 2.</p>
+    <div class="nav-row">
+      <button type="button" class="big-btn" data-next="2"><span data-i18n="next">Next step</span> →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" id="panel-2" hidden>
+    <div class="kicker" data-i18n="stepOf2">Step 2 of 5</div>
+    <h2 data-i18n="s2H">Choose your public username</h2>
+    <p class="lead" data-i18n="s2Lead">Your username is public — it becomes your profile address. Type <b>only the username</b> here. Nothing else is needed.</p>
+    <div class="tips">
+      <div class="tip"><b data-i18n="s2Tip1H">Keep it professional</b><span data-i18n="s2Tip1">Use your name or company name, e.g. <code>sarah-lee-hk</code> or <code>brighthome-living</code>.</span></div>
+      <div class="tip"><b data-i18n="s2Tip2H">Letters, numbers, hyphens</b><span data-i18n="s2Tip2">No spaces. Short and easy to say out loud is best — you will share this link.</span></div>
+    </div>
+    <div class="field">
+      <label for="f-username" data-i18n="s2Label">Your public GitHub username</label>
+      <div class="user-row">
+        <span class="prefix">github.com/</span>
+        <input type="text" id="f-username" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="sarah-lee-hk">
+      </div>
+      <p class="err" id="username-err" data-i18n="s2Err">Please enter a valid username: letters, numbers or hyphens, no spaces.</p>
+    </div>
+    <label class="tick"><input type="checkbox" id="tick2">
+      <span data-i18n="s2Tick">Done — this username is registered on my GitHub account.</span></label>
+    <div class="warn"><b data-i18n="s2WarnH">Reminder:</b> <span data-i18n="s2Warn">never type your password or any code here or send it to anyone. Your username is public and safe to share — your password is not.</span></div>
+    <div class="nav-row">
+      <button type="button" class="ghost-btn" data-next="1">← <span data-i18n="back">Back</span></button>
+      <button type="button" class="big-btn" id="to-step3"><span data-i18n="next">Next step</span> →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel" id="panel-3" hidden>
+    <div class="kicker" data-i18n="stepOf3">Step 3 of 5</div>
+    <h2 id="s3H" data-i18n="s3HPersonal">Fill in your public profile &amp; CV</h2>
+    <p class="lead" data-i18n="s3Lead">Only write what you are happy for the whole world to see. Leave anything blank that does not apply — you can edit it later on GitHub any time.</p>
+    <div class="local-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span data-i18n="s3Local"><b>This form stays in your browser.</b> Nothing you type here is sent or stored anywhere. It simply builds your profile text on this device.</span>
+    </div>
+    <div class="form-tools">
+      <button type="button" class="ghost-btn" id="fill-example" data-i18n="exampleBtn">See an example (fill it in for me)</button>
+      <button type="button" class="ghost-btn" id="clear-form" data-i18n="clearBtn">Clear the form</button>
+    </div>
+
+    <form id="profile-form" autocomplete="off">
+      <fieldset>
+        <legend data-i18n="fsBasic">The basics</legend>
+        <div class="field">
+          <label for="f-name"><span id="label-name" data-i18n="fName">Your display name</span> *
+            <span class="hint" data-i18n="fNameHint">The name shown at the top of your profile.</span></label>
+          <input type="text" id="f-name" data-i18n-ph="fNamePh" placeholder="e.g. Sarah Lee">
+        </div>
+        <div class="field">
+          <label for="f-headline"><span data-i18n="fHeadline">Headline</span> *
+            <span class="hint" id="headline-hint" data-i18n="fHeadlineHintP">One line: who you are and who you help.</span></label>
+          <input type="text" id="f-headline" data-i18n-ph="fHeadlinePhP" placeholder="e.g. Marketing consultant helping SMEs grow online">
+        </div>
+        <div class="field">
+          <label for="f-about"><span data-i18n="fAbout">About</span>
+            <span class="hint" data-i18n="fAboutHint">A short paragraph about you. Public information only.</span></label>
+          <textarea id="f-about" data-i18n-ph="fAboutPh" placeholder="Write 2–4 sentences…"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-location"><span data-i18n="fLocation">Location (city / area only)</span>
+            <span class="hint" data-i18n="fLocationHint">City is fine. Never your home address.</span></label>
+          <input type="text" id="f-location" placeholder="e.g. Hong Kong">
+        </div>
+      </fieldset>
+
+      <!-- Personal CV fields -->
+      <div id="fields-personal">
+        <fieldset>
+          <legend data-i18n="fsCv">Your CV</legend>
+          <div class="field">
+            <label for="f-experience"><span data-i18n="fExperience">Experience</span>
+              <span class="hint" data-i18n="onePerLine">One item per line. Job title, company, years.</span></label>
+            <textarea id="f-experience" data-i18n-ph="fExperiencePh" placeholder="Marketing Manager, ABC Ltd (2018–present)"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-education"><span data-i18n="fEducation">Education</span>
+              <span class="hint" data-i18n="onePerLine2">One item per line.</span></label>
+            <textarea id="f-education" data-i18n-ph="fEducationPh" placeholder="BBA Marketing, City University of Hong Kong"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-skills"><span data-i18n="fSkills">Skills</span>
+              <span class="hint" data-i18n="onePerLine3">One skill per line, or separated by commas.</span></label>
+            <textarea id="f-skills" data-i18n-ph="fSkillsPh" placeholder="Social media marketing&#10;Content writing&#10;AI tools for business"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-achievements"><span data-i18n="fAchievements">Achievements</span>
+              <span class="hint" data-i18n="onePerLine4">One achievement per line. Numbers help.</span></label>
+            <textarea id="f-achievements" data-i18n-ph="fAchievementsPh" placeholder="Grew a client's online sales by 40% in one year"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-projects"><span data-i18n="fProjects">Projects / services you offer</span>
+              <span class="hint" data-i18n="onePerLine5">One item per line.</span></label>
+            <textarea id="f-projects" data-i18n-ph="fProjectsPh" placeholder="Brand launch campaigns for local SMEs"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-languages"><span data-i18n="fLanguages">Languages</span></label>
+            <input type="text" id="f-languages" data-i18n-ph="fLanguagesPh" placeholder="e.g. Cantonese, English, Mandarin">
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- SME fields -->
+      <div id="fields-sme" hidden>
+        <fieldset>
+          <legend data-i18n="fsCompany">Your company</legend>
+          <div class="field">
+            <label for="f-services"><span data-i18n="fServices">Services</span>
+              <span class="hint" data-i18n="onePerLine6">One service per line.</span></label>
+            <textarea id="f-services" data-i18n-ph="fServicesPh" placeholder="Interior design for homes and offices"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-offerings"><span data-i18n="fOfferings">Offerings / products</span>
+              <span class="hint" data-i18n="onePerLine7">One item per line.</span></label>
+            <textarea id="f-offerings" data-i18n-ph="fOfferingsPh" placeholder="Free first consultation"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-credentials"><span data-i18n="fCredentials">Credentials &amp; achievements</span>
+              <span class="hint" data-i18n="onePerLine8">Years in business, awards, notable clients (with their permission). One per line.</span></label>
+            <textarea id="f-credentials" data-i18n-ph="fCredentialsPh" placeholder="Serving Hong Kong families since 2009"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-area"><span data-i18n="fArea">Service area &amp; languages</span></label>
+            <input type="text" id="f-area" data-i18n-ph="fAreaPh" placeholder="e.g. Hong Kong · Cantonese / English">
+          </div>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend data-i18n="fsContact">Public contact — your choice</legend>
+        <div class="field">
+          <label for="f-contact"><span data-i18n="fContact">Contact you choose to show publicly</span>
+            <span class="hint" data-i18n="fContactHint">Optional. Only a business contact you are happy to publish — a work email, business WhatsApp, or website. Leave blank to show none.</span></label>
+          <input type="text" id="f-contact" data-i18n-ph="fContactPh" placeholder="e.g. WhatsApp +852 9XXX XXXX · www.example.com">
+        </div>
+      </fieldset>
+      <p class="err" id="form-err" data-i18n="formErr">Please fill in your display name and headline first — the rest is optional.</p>
+    </form>
+
+    <div class="nav-row">
+      <button type="button" class="ghost-btn" data-next="2">← <span data-i18n="back">Back</span></button>
+      <button type="button" class="big-btn" id="generate-btn"><span data-i18n="generateBtn">Build my profile text</span> →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="panel" id="panel-4" hidden>
+    <div class="kicker" data-i18n="stepOf4">Step 4 of 5</div>
+    <h2 data-i18n="s4H">Review your draft</h2>
+    <p class="lead" data-i18n="s4Lead">This is how your profile will look. Read it once, check the privacy list, then copy the text — you will paste it into GitHub yourself in Step 5.</p>
+
+    <div class="preview" id="preview" aria-label="Profile preview"></div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-readme" aria-selected="true">README.md</button>
+      <button type="button" role="tab" id="tab-cv" aria-selected="false">CV.md</button>
+    </div>
+    <textarea class="codebox" id="doc-text" readonly aria-label="Generated profile text"></textarea>
+    <div class="doc-actions">
+      <button type="button" class="ghost-btn" id="copy-doc">⧉ <span data-i18n="copyBtn">Copy this text</span></button>
+      <button type="button" class="ghost-btn" id="download-doc">↓ <span data-i18n="downloadBtn">Download file</span></button>
+      <span class="copied" id="copied-msg" data-i18n="copied">Copied ✓</span>
+    </div>
+    <p class="note" id="doc-note" data-i18n="docNoteP">README.md is your main profile page. CV.md is your full CV — Step 5 shows how to add it, or upload your own CV PDF instead.</p>
+
+    <h3 style="margin-top:28px;font-size:21px" data-i18n="privacyCheckH">Privacy check before you post</h3>
+    <p class="note" style="margin-top:6px" data-i18n="privacyCheckP">Your profile is public — anyone can read it. Make sure none of these are in your text:</p>
+    <ul class="check-list">
+      <li><span class="x">✕</span><span data-i18n="pc1">Home address</span></li>
+      <li><span class="x">✕</span><span data-i18n="pc2">ID card / passport number</span></li>
+      <li><span class="x">✕</span><span data-i18n="pc3">Date of birth</span></li>
+      <li><span class="x">✕</span><span data-i18n="pc4">Private phone number or private email</span></li>
+      <li><span class="x">✕</span><span data-i18n="pc5">Referees' private contact details</span></li>
+      <li><span class="x">✕</span><span data-i18n="pc6">Salary or payment / bank details</span></li>
+      <li><span class="x">✕</span><span data-i18n="pc7">Password or any verification / recovery codes</span></li>
+    </ul>
+    <label class="tick"><input type="checkbox" id="tick4">
+      <span data-i18n="s4Tick">I checked — my text contains only information I am happy to make public.</span></label>
+
+    <div class="nav-row">
+      <button type="button" class="ghost-btn" data-next="3">← <span data-i18n="editBtn">Back to edit</span></button>
+      <button type="button" class="big-btn" data-next="5"><span data-i18n="next">Next step</span> →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="panel" id="panel-5" hidden>
+    <div class="kicker" data-i18n="stepOf5">Step 5 of 5</div>
+    <h2 data-i18n="s5H">Publish it yourself on GitHub</h2>
+    <p class="lead" data-i18n="s5Lead">You stay in control of your account at all times. Follow these clicks on GitHub — it takes about two minutes.</p>
+    <ol class="how">
+      <li data-i18n="s5a">Open the new-repository page with the button below (make sure you are signed in as your username).</li>
+      <li><span data-i18n="s5b">Name the repository <b>exactly your username</b> — this is the special name that turns it into your profile page:</span>
+        <div class="repo-name">
+          <code id="repo-name-display">your-username</code>
+          <button type="button" class="ghost-btn" id="copy-username">⧉ <span data-i18n="copyUsername">Copy username</span></button>
+        </div>
+      </li>
+      <li data-i18n="s5c">Choose <b>Public</b>, tick <b>“Add a README file”</b>, then click <b>Create repository</b>.</li>
+      <li data-i18n="s5d">Open the README file, click the pencil (edit) icon, delete the template text, and <b>paste the README.md text you copied in Step 4</b>.</li>
+      <li data-i18n="s5e">Click <b>Commit changes</b> — your profile is now live.</li>
+      <li id="s5-cv" data-i18n="s5CvP"><b>Optional — add your CV:</b> in your repository choose <b>Add file → Create new file</b>, name it <code>CV.md</code>, paste the CV.md text from Step 4 and commit. Or choose <b>Add file → Upload files</b> to upload your own CV PDF yourself, then link it from your profile.</li>
+      <li><span data-i18n="s5f">Visit your profile to see it live:</span> <a id="profile-link" href="https://github.com" target="_blank" rel="noopener">github.com/<span id="profile-link-user">your-username</span></a></li>
+    </ol>
+    <a class="big-btn" href="https://github.com/new" target="_blank" rel="noopener">
+      <span data-i18n="s5Btn">Open GitHub — create repository</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="note">github.com/new</p>
+    <label class="tick"><input type="checkbox" id="tick5">
+      <span data-i18n="s5Tick">Done — my profile is published and I can see it at my GitHub address.</span></label>
+
+    <div class="done-box" id="done-box" hidden>
+      <div class="big-check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+      <h3 data-i18n="doneH">Welcome to the community!</h3>
+      <p data-i18n="doneP">Share your profile link anywhere — WhatsApp, email signature, name card. No charge for subscribing and joining the community; only if you want to explore more in the future would there be a charge, confirmed with you first.</p>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="ghost-btn" data-next="4">← <span data-i18n="back">Back</span></button>
+    </div>
+  </section>
+
+  <!-- Optional help -->
+  <section class="help" aria-labelledby="help-h">
+    <h2 id="help-h" data-i18n="helpH">Want a second pair of eyes?</h2>
+    <p data-i18n="helpP">Optional: send us <b>only your public username and your public profile text</b> and we will happily review the draft with you. Never send your password, codes, or private email — we will never ask for them.</p>
+    <div class="help-btns">
+      <a class="wa-btn" id="help-wa" href="https://wa.me/85298993329" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+        WhatsApp 98993329
+      </a>
+      <a class="mail-btn" id="help-mail" href="mailto:aimproasia20@gmail.com">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        aimproasia20@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="foot1">No charge to subscribe and join the community. A charge only applies if you choose to explore more in the future — confirmed with you first.</span><br>
+    <span data-i18n="foot2">Questions? WhatsApp 98993329 · aimproasia20@gmail.com</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var lang="en", path="personal", step=1, activeDoc="readme";
+var docs={readme:"",cv:""};
+
+var T={
+en:{
+ brand:"GitHub Onboarding Journey",
+ h1a:"Your GitHub profile & CV,",h1b:"in 5 simple clicks.",
+ sub:"For individuals of any age and SMEs who want a public profile for digital marketing in the AI era. No coding needed — just follow the buttons, one step at a time.",
+ pill1:"✓ No coding",pill2:"✓ Any age welcome",pill3:"✓ Personal or SME",pill4:"✓ About 10 minutes",
+ privacyH:"Your private information stays with you",
+ privacyP:'The organiser never asks for, sees, or touches your email, password, or any private details. You type those <strong>only on GitHub\'s own website</strong> (github.com). This page only ever asks for information you choose to make public.',
+ never1:"Password",never2:"One-time codes (OTP)",never3:"Recovery codes",never4:"ID / passport",never5:"Payment details",never6:"Private email",
+ priceH:"No charge to subscribe and join the community.",
+ priceP:"Only if you want to explore more in the future would there be a charge — always confirmed with you first.",
+ pathH:"Who is this profile for?",
+ pathPersonal:"Personal profile + CV",
+ pathPersonalD:"Your experience, education, skills and achievements — a public CV you can share by link.",
+ pathSme:"SME company profile",
+ pathSmeD:"Your company story, services, offerings and credentials — a public page for customers.",
+ nav:["Create account","Username","Fill in profile","Review draft","Publish"],
+ stepOf1:"Step 1 of 5",stepOf2:"Step 2 of 5",stepOf3:"Step 3 of 5",stepOf4:"Step 4 of 5",stepOf5:"Step 5 of 5",
+ s1H:"Create your own GitHub account",
+ s1Lead:"The button below opens GitHub's official sign-up page in a new tab. Everything private is typed there — never on this page, and never sent to us.",
+ s1a:"On GitHub, enter <b>your own email</b> and create <b>your own password</b>.",
+ s1b:"Choose a username (Step 2 helps you pick a good one).",
+ s1c:"GitHub emails you a verification code — type it <b>only into GitHub</b> to verify your email.",
+ s1d:"Then come back to this tab and continue to Step 2.",
+ s1Btn:"Open GitHub sign-up",
+ s1Tick:"Done — I created my account and verified my email on GitHub.",
+ s1Already:"Already have a GitHub account? Tick the box and go straight to Step 2.",
+ next:"Next step",back:"Back",editBtn:"Back to edit",
+ s2H:"Choose your public username",
+ s2Lead:"Your username is public — it becomes your profile address. Type <b>only the username</b> here. Nothing else is needed.",
+ s2Tip1H:"Keep it professional",
+ s2Tip1:"Use your name or company name, e.g. <code>sarah-lee-hk</code> or <code>brighthome-living</code>.",
+ s2Tip2H:"Letters, numbers, hyphens",
+ s2Tip2:"No spaces. Short and easy to say out loud is best — you will share this link.",
+ s2Label:"Your public GitHub username",
+ s2Err:"Please enter a valid username: letters, numbers or hyphens, no spaces.",
+ s2Tick:"Done — this username is registered on my GitHub account.",
+ s2WarnH:"Reminder:",s2Warn:"never type your password or any code here or send it to anyone. Your username is public and safe to share — your password is not.",
+ s3HPersonal:"Fill in your public profile & CV",s3HSme:"Fill in your public company profile",
+ s3Lead:"Only write what you are happy for the whole world to see. Leave anything blank that does not apply — you can edit it later on GitHub any time.",
+ s3Local:"<b>This form stays in your browser.</b> Nothing you type here is sent or stored anywhere. It simply builds your profile text on this device.",
+ exampleBtn:"See an example (fill it in for me)",clearBtn:"Clear the form",
+ fsBasic:"The basics",
+ fName:"Your display name",fNameSme:"Company name",
+ fNameHint:"The name shown at the top of your profile.",
+ fNamePh:"e.g. Sarah Lee",fNamePhSme:"e.g. BrightHome Living Ltd.",
+ fHeadline:"Headline",
+ fHeadlineHintP:"One line: who you are and who you help.",
+ fHeadlineHintS:"One line: what your company does and for whom.",
+ fHeadlinePhP:"e.g. Marketing consultant helping SMEs grow online",
+ fHeadlinePhS:"e.g. Home design & renovation for Hong Kong families",
+ fAbout:"About",fAboutHint:"A short paragraph about you. Public information only.",
+ fAboutPh:"Write 2–4 sentences…",
+ fLocation:"Location (city / area only)",fLocationHint:"City is fine. Never your home address.",
+ fsCv:"Your CV",fsCompany:"Your company",
+ fExperience:"Experience",fEducation:"Education",fSkills:"Skills",
+ fAchievements:"Achievements",fProjects:"Projects / services you offer",fLanguages:"Languages",
+ fServices:"Services",fOfferings:"Offerings / products",
+ fCredentials:"Credentials & achievements",fArea:"Service area & languages",
+ onePerLine:"One item per line. Job title, company, years.",
+ onePerLine2:"One item per line.",onePerLine3:"One skill per line, or separated by commas.",
+ onePerLine4:"One achievement per line. Numbers help.",onePerLine5:"One item per line.",
+ onePerLine6:"One service per line.",onePerLine7:"One item per line.",
+ onePerLine8:"Years in business, awards, notable clients (with their permission). One per line.",
+ fExperiencePh:"Marketing Manager, ABC Ltd (2018–present)",
+ fEducationPh:"BBA Marketing, City University of Hong Kong",
+ fSkillsPh:"Social media marketing\nContent writing\nAI tools for business",
+ fAchievementsPh:"Grew a client's online sales by 40% in one year",
+ fProjectsPh:"Brand launch campaigns for local SMEs",
+ fLanguagesPh:"e.g. Cantonese, English, Mandarin",
+ fServicesPh:"Interior design for homes and offices",
+ fOfferingsPh:"Free first consultation",
+ fCredentialsPh:"Serving Hong Kong families since 2009",
+ fAreaPh:"e.g. Hong Kong · Cantonese / English",
+ fsContact:"Public contact — your choice",
+ fContact:"Contact you choose to show publicly",
+ fContactHint:"Optional. Only a business contact you are happy to publish — a work email, business WhatsApp, or website. Leave blank to show none.",
+ fContactPh:"e.g. WhatsApp +852 9XXX XXXX · www.example.com",
+ formErr:"Please fill in your display name and headline first — the rest is optional.",
+ generateBtn:"Build my profile text",
+ s4H:"Review your draft",
+ s4Lead:"This is how your profile will look. Read it once, check the privacy list, then copy the text — you will paste it into GitHub yourself in Step 5.",
+ copyBtn:"Copy this text",downloadBtn:"Download file",copied:"Copied ✓",
+ docNoteP:"README.md is your main profile page. CV.md is your full CV — Step 5 shows how to add it, or upload your own CV PDF instead.",
+ docNoteS:"README.md is your main company profile page. COMPANY.md is the full company profile — Step 5 shows how to add it as a second page.",
+ cvTabP:"CV.md",cvTabS:"COMPANY.md",
+ privacyCheckH:"Privacy check before you post",
+ privacyCheckP:"Your profile is public — anyone can read it. Make sure none of these are in your text:",
+ pc1:"Home address",pc2:"ID card / passport number",pc3:"Date of birth",
+ pc4:"Private phone number or private email",pc5:"Referees' private contact details",
+ pc6:"Salary or payment / bank details",pc7:"Password or any verification / recovery codes",
+ s4Tick:"I checked — my text contains only information I am happy to make public.",
+ s5H:"Publish it yourself on GitHub",
+ s5Lead:"You stay in control of your account at all times. Follow these clicks on GitHub — it takes about two minutes.",
+ s5a:"Open the new-repository page with the button below (make sure you are signed in as your username).",
+ s5b:"Name the repository <b>exactly your username</b> — this is the special name that turns it into your profile page:",
+ copyUsername:"Copy username",
+ s5c:"Choose <b>Public</b>, tick <b>“Add a README file”</b>, then click <b>Create repository</b>.",
+ s5d:"Open the README file, click the pencil (edit) icon, delete the template text, and <b>paste the README.md text you copied in Step 4</b>.",
+ s5e:"Click <b>Commit changes</b> — your profile is now live.",
+ s5CvP:"<b>Optional — add your CV:</b> in your repository choose <b>Add file → Create new file</b>, name it <code>CV.md</code>, paste the CV.md text from Step 4 and commit. Or choose <b>Add file → Upload files</b> to upload your own CV PDF yourself, then link it from your profile. Tip: add this line to your README so visitors can open it: <code>[View my CV](CV.md)</code>",
+ s5CvS:"<b>Optional — add the full company profile:</b> in your repository choose <b>Add file → Create new file</b>, name it <code>COMPANY.md</code>, paste the COMPANY.md text from Step 4 and commit. Or choose <b>Add file → Upload files</b> to upload your own company brochure PDF yourself, then link it from your profile.",
+ s5f:"Visit your profile to see it live:",
+ s5Btn:"Open GitHub — create repository",
+ s5Tick:"Done — my profile is published and I can see it at my GitHub address.",
+ doneH:"Welcome to the community!",
+ doneP:"Share your profile link anywhere — WhatsApp, email signature, name card. No charge for subscribing and joining the community; only if you want to explore more in the future would there be a charge, confirmed with you first.",
+ helpH:"Want a second pair of eyes?",
+ helpP:"Optional: send us <b>only your public username and your public profile text</b> and we will happily review the draft with you. Never send your password, codes, or private email — we will never ask for them.",
+ foot1:"No charge to subscribe and join the community. A charge only applies if you choose to explore more in the future — confirmed with you first.",
+ foot2:"Questions? WhatsApp 98993329 · aimproasia20@gmail.com",
+ secAbout:"About",secExperience:"Experience",secEducation:"Education",secSkills:"Skills",
+ secAchievements:"Achievements",secProjects:"Projects & Services",secLanguages:"Languages",
+ secServices:"Services",secOfferings:"Offerings",secCredentials:"Credentials & Achievements",
+ secArea:"Service Area & Languages",secContact:"Contact",secCv:"Curriculum Vitae",
+ secCompanyProfile:"Company Profile",
+ helloP:function(n){return "Hi, I'm "+n+" 👋";},
+ helloS:function(n){return "Welcome to "+n+" 👋";},
+ communityLine:"_Part of a value-exchange community helping individuals and SMEs build their first GitHub presence for digital marketing in the AI era._",
+ viewCv:"📄 [View my full CV](CV.md)",
+ viewCompany:"📄 [View our full company profile](COMPANY.md)",
+ helpMsg:function(u){return "Hello! Please review my public GitHub profile draft.\nMy public username: "+(u||"(not filled in yet)")+"\n(Public profile text attached below — no private information.)";},
+ yourName:"Your Name",yourHeadline:"Your headline"
+},
+zh:{
+ brand:"GitHub 新手旅程",
+ h1a:"你的 GitHub 個人檔案及履歷，",h1b:"只需 5 個簡單步驟。",
+ sub:"歡迎任何年齡的個人及中小企，建立公開檔案，在 AI 時代做好數碼營銷。完全不用寫程式 — 跟着按鈕，一步一步完成。",
+ pill1:"✓ 不用寫程式",pill2:"✓ 任何年齡歡迎",pill3:"✓ 個人或中小企",pill4:"✓ 約 10 分鐘",
+ privacyH:"你的私人資料，只屬於你自己",
+ privacyP:"主辦方絕不會索取、查看或接觸你的電郵、密碼或任何私人資料。這些資料你只需在 <strong>GitHub 官方網站</strong>（github.com）輸入。本頁只會要求你自願公開的資料。",
+ never1:"密碼",never2:"一次性驗證碼 (OTP)",never3:"復原碼",never4:"身份證／護照",never5:"付款資料",never6:"私人電郵",
+ priceH:"訂閱及加入社群，完全免費。",
+ priceP:"只有日後你想進一步探索時才可能收費 — 而且一定會先與你確認。",
+ pathH:"這個檔案是為誰而設？",
+ pathPersonal:"個人檔案 + 履歷",
+ pathPersonalD:"你的工作經驗、學歷、技能與成就 — 一份可用連結分享的公開履歷。",
+ pathSme:"中小企公司檔案",
+ pathSmeD:"公司故事、服務、產品與資歷 — 一個面向顧客的公開頁面。",
+ nav:["建立帳戶","用戶名稱","填寫檔案","檢視草稿","發布"],
+ stepOf1:"第 1 步，共 5 步",stepOf2:"第 2 步，共 5 步",stepOf3:"第 3 步，共 5 步",stepOf4:"第 4 步，共 5 步",stepOf5:"第 5 步，共 5 步",
+ s1H:"建立你自己的 GitHub 帳戶",
+ s1Lead:"以下按鈕會在新分頁開啟 GitHub 官方註冊頁。所有私人資料都在那裏輸入 — 絕不在本頁輸入，也絕不傳送給我們。",
+ s1a:"在 GitHub 輸入<b>你自己的電郵</b>，並設定<b>你自己的密碼</b>。",
+ s1b:"選擇一個用戶名稱（第 2 步會教你如何選得好）。",
+ s1c:"GitHub 會電郵驗證碼給你 — 只需在 <b>GitHub 內</b>輸入，以驗證你的電郵。",
+ s1d:"然後回到這個分頁，繼續第 2 步。",
+ s1Btn:"開啟 GitHub 註冊頁",
+ s1Tick:"完成 — 我已在 GitHub 建立帳戶並驗證電郵。",
+ s1Already:"已經有 GitHub 帳戶？勾選方格，直接前往第 2 步。",
+ next:"下一步",back:"返回",editBtn:"返回修改",
+ s2H:"選擇你的公開用戶名稱",
+ s2Lead:"用戶名稱是公開的 — 它會成為你的檔案地址。這裏只需輸入<b>用戶名稱</b>，不需要其他資料。",
+ s2Tip1H:"保持專業",
+ s2Tip1:"使用你的姓名或公司名稱，例如 <code>sarah-lee-hk</code> 或 <code>brighthome-living</code>。",
+ s2Tip2H:"字母、數字、連字號",
+ s2Tip2:"不可有空格。簡短、容易讀出最好 — 你將會分享這個連結。",
+ s2Label:"你的公開 GitHub 用戶名稱",
+ s2Err:"請輸入有效的用戶名稱：字母、數字或連字號，不可有空格。",
+ s2Tick:"完成 — 這個用戶名稱已在我 GitHub 帳戶註冊。",
+ s2WarnH:"提醒：",s2Warn:"切勿在這裏輸入密碼或任何驗證碼，也不要傳送給任何人。用戶名稱是公開的，可以安心分享 — 密碼則絕對不可以。",
+ s3HPersonal:"填寫你的公開檔案及履歷",s3HSme:"填寫你的公開公司檔案",
+ s3Lead:"只寫你樂意讓全世界看到的內容。不適用的欄位可留空 — 日後隨時可在 GitHub 修改。",
+ s3Local:"<b>這份表格只留在你的瀏覽器內。</b>你輸入的內容不會傳送或儲存到任何地方，只會在這部裝置上生成你的檔案文字。",
+ exampleBtn:"查看範例（幫我填入）",clearBtn:"清除表格",
+ fsBasic:"基本資料",
+ fName:"你的顯示名稱",fNameSme:"公司名稱",
+ fNameHint:"顯示在檔案頂部的名稱。",
+ fNamePh:"例如：李思雅",fNamePhSme:"例如：明居生活有限公司",
+ fHeadline:"標題一行",
+ fHeadlineHintP:"一句話：你是誰、你幫助誰。",
+ fHeadlineHintS:"一句話：公司做甚麼、服務誰。",
+ fHeadlinePhP:"例如：營銷顧問，協助中小企在網上成長",
+ fHeadlinePhS:"例如：為香港家庭提供家居設計與裝修",
+ fAbout:"簡介",fAboutHint:"簡短介紹自己。只寫公開資料。",
+ fAboutPh:"寫 2–4 句…",
+ fLocation:"地點（只寫城市／地區）",fLocationHint:"寫城市即可，切勿寫住址。",
+ fsCv:"你的履歷",fsCompany:"你的公司",
+ fExperience:"工作經驗",fEducation:"學歷",fSkills:"技能",
+ fAchievements:"成就",fProjects:"項目／你提供的服務",fLanguages:"語言",
+ fServices:"服務",fOfferings:"產品／優惠",
+ fCredentials:"資歷與成就",fArea:"服務地區與語言",
+ onePerLine:"每行一項。職位、公司、年份。",
+ onePerLine2:"每行一項。",onePerLine3:"每行一項技能，或以逗號分隔。",
+ onePerLine4:"每行一項成就。有數字更佳。",onePerLine5:"每行一項。",
+ onePerLine6:"每行一項服務。",onePerLine7:"每行一項。",
+ onePerLine8:"經營年數、獎項、知名客戶（須獲其同意）。每行一項。",
+ fExperiencePh:"營銷經理，ABC 有限公司（2018–至今）",
+ fEducationPh:"工商管理學士（市場學），香港城市大學",
+ fSkillsPh:"社交媒體營銷\n內容撰寫\n商業 AI 工具應用",
+ fAchievementsPh:"一年內協助客戶網上銷售增長 40%",
+ fProjectsPh:"為本地中小企策劃品牌推出活動",
+ fLanguagesPh:"例如：廣東話、英語、普通話",
+ fServicesPh:"住宅及辦公室室內設計",
+ fOfferingsPh:"首次諮詢免費",
+ fCredentialsPh:"自 2009 年起服務香港家庭",
+ fAreaPh:"例如：香港 · 廣東話／英語",
+ fsContact:"公開聯絡方式 — 由你選擇",
+ fContact:"你選擇公開的聯絡方式",
+ fContactHint:"可選。只填你樂意公開的商業聯絡方式 — 工作電郵、公司 WhatsApp 或網站。留空即不顯示。",
+ fContactPh:"例如：WhatsApp +852 9XXX XXXX · www.example.com",
+ formErr:"請先填寫顯示名稱及標題 — 其餘欄位可選。",
+ generateBtn:"生成我的檔案文字",
+ s4H:"檢視你的草稿",
+ s4Lead:"這就是你的檔案將會呈現的樣子。先閱讀一次、核對私隱清單，然後複製文字 — 第 5 步你會親自貼上 GitHub。",
+ copyBtn:"複製這段文字",downloadBtn:"下載檔案",copied:"已複製 ✓",
+ docNoteP:"README.md 是你的主檔案頁。CV.md 是完整履歷 — 第 5 步會示範如何加入，或改為上載你自己的履歷 PDF。",
+ docNoteS:"README.md 是公司主檔案頁。COMPANY.md 是完整公司檔案 — 第 5 步會示範如何把它加為第二頁。",
+ cvTabP:"CV.md",cvTabS:"COMPANY.md",
+ privacyCheckH:"發布前的私隱檢查",
+ privacyCheckP:"你的檔案是公開的 — 任何人都可以閱讀。請確保文字中沒有以下任何一項：",
+ pc1:"住址",pc2:"身份證／護照號碼",pc3:"出生日期",
+ pc4:"私人電話或私人電郵",pc5:"諮詢人的私人聯絡資料",
+ pc6:"薪酬或付款／銀行資料",pc7:"密碼或任何驗證／復原碼",
+ s4Tick:"我已檢查 — 我的文字只包含我樂意公開的資料。",
+ s5H:"親自在 GitHub 發布",
+ s5Lead:"你的帳戶始終由你自己掌控。跟着以下步驟在 GitHub 操作 — 約需兩分鐘。",
+ s5a:"用以下按鈕開啟建立儲存庫（repository）頁面（確保已用你的用戶名稱登入）。",
+ s5b:"儲存庫名稱必須<b>與你的用戶名稱完全相同</b> — 這個特別名稱會把它變成你的檔案頁：",
+ copyUsername:"複製用戶名稱",
+ s5c:"選擇 <b>Public</b>（公開），勾選 <b>「Add a README file」</b>，然後按 <b>Create repository</b>。",
+ s5d:"開啟 README 檔案，按鉛筆（編輯）圖示，刪除範本文字，<b>貼上你在第 4 步複製的 README.md 文字</b>。",
+ s5e:"按 <b>Commit changes</b> — 你的檔案隨即上線。",
+ s5CvP:"<b>可選 — 加入履歷：</b>在儲存庫選擇 <b>Add file → Create new file</b>，命名為 <code>CV.md</code>，貼上第 4 步的 CV.md 文字並提交。或選擇 <b>Add file → Upload files</b>，親自上載你自己的履歷 PDF，再從檔案頁連結過去。小貼士：在 README 加入這一行，訪客便可開啟：<code>[查看我的履歷](CV.md)</code>",
+ s5CvS:"<b>可選 — 加入完整公司檔案：</b>在儲存庫選擇 <b>Add file → Create new file</b>，命名為 <code>COMPANY.md</code>，貼上第 4 步的 COMPANY.md 文字並提交。或選擇 <b>Add file → Upload files</b>，親自上載公司簡介 PDF，再從檔案頁連結過去。",
+ s5f:"前往你的檔案頁查看上線效果：",
+ s5Btn:"開啟 GitHub — 建立儲存庫",
+ s5Tick:"完成 — 我的檔案已發布，並可在我的 GitHub 地址看到。",
+ doneH:"歡迎加入社群！",
+ doneP:"把你的檔案連結分享到任何地方 — WhatsApp、電郵簽名、名片都可以。訂閱及加入社群完全免費；只有日後你想進一步探索時才可能收費，而且一定會先與你確認。",
+ helpH:"想找人幫忙檢視草稿？",
+ helpP:"可選：只需傳送<b>你的公開用戶名稱及公開檔案文字</b>給我們，我們樂意與你一起檢視草稿。切勿傳送密碼、驗證碼或私人電郵 — 我們絕不會索取。",
+ foot1:"訂閱及加入社群完全免費。只有你選擇日後進一步探索時才可能收費 — 而且一定會先與你確認。",
+ foot2:"有疑問？WhatsApp 98993329 · aimproasia20@gmail.com",
+ secAbout:"簡介",secExperience:"工作經驗",secEducation:"學歷",secSkills:"技能",
+ secAchievements:"成就",secProjects:"項目與服務",secLanguages:"語言",
+ secServices:"服務",secOfferings:"產品／優惠",secCredentials:"資歷與成就",
+ secArea:"服務地區與語言",secContact:"聯絡方式",secCv:"履歷",
+ secCompanyProfile:"公司檔案",
+ helloP:function(n){return "你好，我是 "+n+" 👋";},
+ helloS:function(n){return "歡迎來到 "+n+" 👋";},
+ communityLine:"_價值交換社群的一員，協助個人及中小企在 AI 時代建立首個 GitHub 檔案，做好數碼營銷。_",
+ viewCv:"📄 [查看我的完整履歷](CV.md)",
+ viewCompany:"📄 [查看我們的完整公司檔案](COMPANY.md)",
+ helpMsg:function(u){return "你好！請幫忙檢視我的公開 GitHub 檔案草稿。\n我的公開用戶名稱："+(u||"（尚未填寫）")+"\n（以下附上公開檔案文字 — 不含任何私人資料。）";},
+ yourName:"你的名稱",yourHeadline:"你的標題"
+}};
+
+var EXAMPLES={
+ en:{personal:{name:"Sarah Lee",headline:"Marketing consultant helping SMEs grow online",
+   about:"I help small businesses turn social media and AI tools into real customers. Ten years of marketing experience across retail and services in Hong Kong.",
+   location:"Hong Kong",
+   experience:"Marketing Manager, ABC Ltd (2018–present)\nMarketing Executive, XYZ Retail Group (2014–2018)",
+   education:"BBA Marketing, City University of Hong Kong",
+   skills:"Social media marketing\nContent writing\nAI tools for business\nEmail campaigns",
+   achievements:"Grew a client's online sales by 40% in one year\nLaunched 3 SME brands from zero to first 1,000 followers",
+   projects:"Brand launch campaigns for local SMEs\nMonthly content planning and coaching",
+   languages:"Cantonese, English, Mandarin",
+   contact:"WhatsApp +852 9XXX XXXX"},
+  sme:{name:"BrightHome Living Ltd.",headline:"Home design & renovation for Hong Kong families",
+   about:"A family-run design studio creating warm, practical homes. We handle design, materials and renovation under one roof.",
+   location:"Hong Kong",
+   services:"Interior design for homes and offices\nRenovation project management\nCustom furniture",
+   offerings:"Free first consultation\nTransparent quotation before work starts",
+   credentials:"Serving Hong Kong families since 2009\nOver 300 completed home projects",
+   area:"Hong Kong · Cantonese / English",
+   contact:"WhatsApp +852 9XXX XXXX · www.example.com"}},
+ zh:{personal:{name:"李思雅",headline:"營銷顧問，協助中小企在網上成長",
+   about:"我協助小企業把社交媒體與 AI 工具變成真實顧客。擁有十年香港零售及服務業營銷經驗。",
+   location:"香港",
+   experience:"營銷經理，ABC 有限公司（2018–至今）\n營銷主任，XYZ 零售集團（2014–2018）",
+   education:"工商管理學士（市場學），香港城市大學",
+   skills:"社交媒體營銷\n內容撰寫\n商業 AI 工具應用\n電郵推廣",
+   achievements:"一年內協助客戶網上銷售增長 40%\n協助 3 個中小企品牌由零建立首 1,000 名追蹤者",
+   projects:"為本地中小企策劃品牌推出活動\n每月內容規劃及指導",
+   languages:"廣東話、英語、普通話",
+   contact:"WhatsApp +852 9XXX XXXX"},
+  sme:{name:"明居生活有限公司",headline:"為香港家庭提供家居設計與裝修",
+   about:"家族經營的設計工作室，打造溫暖實用的家居。設計、物料與裝修一站式處理。",
+   location:"香港",
+   services:"住宅及辦公室室內設計\n裝修工程管理\n訂造傢俬",
+   offerings:"首次諮詢免費\n開工前提供透明報價",
+   credentials:"自 2009 年起服務香港家庭\n完成超過 300 個家居項目",
+   area:"香港 · 廣東話／英語",
+   contact:"WhatsApp +852 9XXX XXXX · www.example.com"}}
+};
+
+function $(id){return document.getElementById(id);}
+function val(id){var e=$(id);return e?e.value.trim():"";}
+function lines(s){return s.split(/[\n,，、]/).map(function(x){return x.trim();}).filter(Boolean);}
+function rawLines(s){return s.split(/\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- language ---------- */
+function applyLang(){
+  var t=T[lang];
+  document.documentElement.lang=(lang==="zh"?"zh-Hant":"en");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(typeof t[k]==="string") el.innerHTML=t[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-ph");
+    if(typeof t[k]==="string") el.placeholder=t[k];
+  });
+  $("lang-en").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  $("lang-zh").setAttribute("aria-pressed",lang==="zh"?"true":"false");
+  applyPathLabels();
+  buildNav();
+  if(docs.readme) generate(false);
+  updateHelpLinks();
+}
+$("lang-en").addEventListener("click",function(){lang="en";applyLang();});
+$("lang-zh").addEventListener("click",function(){lang="zh";applyLang();});
+
+/* ---------- path ---------- */
+function applyPathLabels(){
+  var t=T[lang], sme=(path==="sme");
+  $("path-personal").setAttribute("aria-pressed",sme?"false":"true");
+  $("path-sme").setAttribute("aria-pressed",sme?"true":"false");
+  $("fields-personal").hidden=sme;
+  $("fields-sme").hidden=!sme;
+  $("s3H").textContent=sme?t.s3HSme:t.s3HPersonal;
+  $("label-name").textContent=sme?t.fNameSme:t.fName;
+  $("f-name").placeholder=sme?t.fNamePhSme:t.fNamePh;
+  $("headline-hint").textContent=sme?t.fHeadlineHintS:t.fHeadlineHintP;
+  $("f-headline").placeholder=sme?t.fHeadlinePhS:t.fHeadlinePhP;
+  $("doc-note").textContent=sme?t.docNoteS:t.docNoteP;
+  $("tab-cv").textContent=sme?t.cvTabS:t.cvTabP;
+  $("s5-cv").innerHTML=sme?t.s5CvS:t.s5CvP;
+}
+$("path-personal").addEventListener("click",function(){path="personal";applyPathLabels();if(docs.readme)generate(false);updateHelpLinks();});
+$("path-sme").addEventListener("click",function(){path="sme";applyPathLabels();if(docs.readme)generate(false);updateHelpLinks();});
+
+/* ---------- progress nav ---------- */
+function completed(n){
+  if(n===1) return $("tick1").checked;
+  if(n===2) return $("tick2").checked&&validUsername();
+  if(n===3) return !!docs.readme;
+  if(n===4) return $("tick4").checked;
+  if(n===5) return $("tick5").checked;
+  return false;
+}
+function buildNav(){
+  var t=T[lang], ol=$("steps-nav"); ol.innerHTML="";
+  for(var n=1;n<=5;n++){
+    (function(n){
+      var li=document.createElement("li");
+      if(n===step) li.className="current";
+      else if(completed(n)) li.className="done";
+      var b=document.createElement("button"); b.type="button";
+      b.setAttribute("aria-current",n===step?"step":"false");
+      var d=document.createElement("span"); d.className="dot";
+      d.textContent=(completed(n)&&n!==step)?"✓":String(n);
+      var s=document.createElement("span"); s.textContent=t.nav[n-1];
+      b.appendChild(d); b.appendChild(s);
+      b.addEventListener("click",function(){goTo(n);});
+      li.appendChild(b); ol.appendChild(li);
+    })(n);
+  }
+  $("bar-fill").style.width=(step*20)+"%";
+}
+function goTo(n){
+  step=n;
+  for(var i=1;i<=5;i++) $("panel-"+i).hidden=(i!==n);
+  if(n===4&&!docs.readme) generate(false);
+  if(n===5) syncUsername();
+  buildNav();
+  var nav=document.querySelector(".progress");
+  if(nav) window.scrollTo({top:nav.getBoundingClientRect().top+window.pageYOffset-12,behavior:"instant"});
+}
+document.querySelectorAll("[data-next]").forEach(function(b){
+  b.addEventListener("click",function(){goTo(parseInt(b.getAttribute("data-next"),10));});
+});
+["tick1","tick2","tick4"].forEach(function(id){$(id).addEventListener("change",buildNav);});
+$("tick5").addEventListener("change",function(){
+  $("done-box").hidden=!$("tick5").checked; buildNav();
+});
+
+/* ---------- username ---------- */
+function validUsername(){
+  var u=val("f-username");
+  return /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(u);
+}
+function syncUsername(){
+  var u=val("f-username")||"your-username";
+  $("repo-name-display").textContent=u;
+  $("profile-link-user").textContent=u;
+  $("profile-link").href="https://github.com/"+encodeURIComponent(u);
+}
+$("f-username").addEventListener("input",function(){
+  $("username-err").classList.remove("show"); syncUsername(); updateHelpLinks();
+});
+$("to-step3").addEventListener("click",function(){
+  if(!validUsername()){ $("username-err").classList.add("show"); $("f-username").focus(); return; }
+  goTo(3);
+});
+
+/* ---------- example / clear ---------- */
+var FIELD_IDS=["f-name","f-headline","f-about","f-location","f-experience","f-education",
+ "f-skills","f-achievements","f-projects","f-languages","f-services","f-offerings",
+ "f-credentials","f-area","f-contact"];
+$("fill-example").addEventListener("click",function(){
+  var ex=EXAMPLES[lang][path];
+  Object.keys(ex).forEach(function(k){ var e=$("f-"+k); if(e) e.value=ex[k]; });
+  $("form-err").classList.remove("show");
+});
+$("clear-form").addEventListener("click",function(){
+  FIELD_IDS.forEach(function(id){$(id).value="";});
+});
+
+/* ---------- generation ---------- */
+function bullets(items){return items.map(function(i){return "- "+i;}).join("\n");}
+function section(title,body){return body?("\n## "+title+"\n\n"+body+"\n"):"";}
+
+function collect(){
+  return {
+    username:val("f-username"), name:val("f-name"), headline:val("f-headline"),
+    about:val("f-about"), location:val("f-location"), contact:val("f-contact"),
+    experience:rawLines(val("f-experience")), education:rawLines(val("f-education")),
+    skills:lines(val("f-skills")), achievements:rawLines(val("f-achievements")),
+    projects:rawLines(val("f-projects")), languages:val("f-languages"),
+    services:rawLines(val("f-services")), offerings:rawLines(val("f-offerings")),
+    credentials:rawLines(val("f-credentials")), area:val("f-area")
+  };
+}
+
+function generate(validate){
+  var t=T[lang], d=collect(), sme=(path==="sme");
+  if(validate&&(!d.name||!d.headline)){
+    $("form-err").classList.add("show");
+    (!d.name?$("f-name"):$("f-headline")).focus();
+    return false;
+  }
+  $("form-err").classList.remove("show");
+  var name=d.name||t.yourName, headline=d.headline||t.yourHeadline;
+  var meta=[];
+  if(d.location) meta.push("📍 "+d.location);
+  if(d.contact) meta.push("✉️ "+d.contact);
+
+  /* README — main profile page */
+  var r="# "+(sme?t.helloS(name):t.helloP(name))+"\n\n**"+headline+"**\n";
+  if(meta.length) r+="\n"+meta.join(" · ")+"\n";
+  r+=section(t.secAbout,d.about);
+  if(sme){
+    r+=section(t.secServices,d.services.length?bullets(d.services):"");
+    r+=section(t.secOfferings,d.offerings.length?bullets(d.offerings):"");
+    r+=section(t.secCredentials,d.credentials.length?bullets(d.credentials):"");
+    r+=section(t.secArea,d.area);
+  }else{
+    r+=section(t.secSkills,d.skills.length?bullets(d.skills):"");
+    r+=section(t.secExperience,d.experience.length?bullets(d.experience):"");
+    r+=section(t.secProjects,d.projects.length?bullets(d.projects):"");
+    r+=section(t.secAchievements,d.achievements.length?bullets(d.achievements):"");
+    r+=section(t.secEducation,d.education.length?bullets(d.education):"");
+    r+=section(t.secLanguages,d.languages);
+  }
+  r+=section(t.secContact,d.contact);
+  r+="\n"+(sme?t.viewCompany:t.viewCv)+"\n\n---\n\n"+t.communityLine+"\n";
+  docs.readme=r;
+
+  /* CV.md / COMPANY.md — full document */
+  var c="# "+name+"\n\n**"+headline+"**\n";
+  if(meta.length) c+="\n"+meta.join(" · ")+"\n";
+  c+="\n## "+(sme?t.secCompanyProfile:t.secCv)+"\n";
+  c+=section(t.secAbout,d.about);
+  if(sme){
+    c+=section(t.secServices,d.services.length?bullets(d.services):"");
+    c+=section(t.secOfferings,d.offerings.length?bullets(d.offerings):"");
+    c+=section(t.secCredentials,d.credentials.length?bullets(d.credentials):"");
+    c+=section(t.secArea,d.area);
+  }else{
+    c+=section(t.secExperience,d.experience.length?bullets(d.experience):"");
+    c+=section(t.secEducation,d.education.length?bullets(d.education):"");
+    c+=section(t.secSkills,d.skills.length?bullets(d.skills):"");
+    c+=section(t.secAchievements,d.achievements.length?bullets(d.achievements):"");
+    c+=section(t.secProjects,d.projects.length?bullets(d.projects):"");
+    c+=section(t.secLanguages,d.languages);
+  }
+  c+=section(t.secContact,d.contact);
+  c+="\n---\n\n"+t.communityLine+"\n";
+  docs.cv=c;
+
+  renderPreview(d,name,headline,meta);
+  showDoc(activeDoc);
+  buildNav();
+  updateHelpLinks();
+  return true;
+}
+
+function renderPreview(d,name,headline,meta){
+  var t=T[lang], sme=(path==="sme"), h="";
+  h+="<h3>"+esc(sme?t.helloS(name):t.helloP(name))+"</h3>";
+  h+='<p class="head-line"><strong>'+esc(headline)+"</strong></p>";
+  if(meta.length) h+='<p class="meta">'+esc(meta.join(" · "))+"</p>";
+  function sec(title,items,isText){
+    if(isText){ if(items) h+="<h4>"+esc(title)+"</h4><p>"+esc(items)+"</p>"; }
+    else if(items&&items.length){
+      h+="<h4>"+esc(title)+"</h4><ul>"+items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("")+"</ul>";
+    }
+  }
+  sec(t.secAbout,d.about,true);
+  if(sme){
+    sec(t.secServices,d.services); sec(t.secOfferings,d.offerings);
+    sec(t.secCredentials,d.credentials); sec(t.secArea,d.area,true);
+  }else{
+    sec(t.secSkills,d.skills); sec(t.secExperience,d.experience);
+    sec(t.secProjects,d.projects); sec(t.secAchievements,d.achievements);
+    sec(t.secEducation,d.education); sec(t.secLanguages,d.languages,true);
+  }
+  sec(t.secContact,d.contact,true);
+  $("preview").innerHTML=h;
+}
+
+$("generate-btn").addEventListener("click",function(){
+  if(generate(true)) goTo(4);
+});
+
+/* ---------- doc tabs / copy / download ---------- */
+function showDoc(which){
+  activeDoc=which;
+  $("tab-readme").setAttribute("aria-selected",which==="readme"?"true":"false");
+  $("tab-cv").setAttribute("aria-selected",which==="cv"?"true":"false");
+  $("doc-text").value=docs[which]||"";
+  $("copied-msg").classList.remove("show");
+}
+$("tab-readme").addEventListener("click",function(){showDoc("readme");});
+$("tab-cv").addEventListener("click",function(){showDoc("cv");});
+
+function copyText(text,done){
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta); if(done)done();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){if(done)done();},fallback);
+  }else fallback();
+}
+$("copy-doc").addEventListener("click",function(){
+  copyText($("doc-text").value,function(){
+    $("copied-msg").classList.add("show");
+    setTimeout(function(){$("copied-msg").classList.remove("show");},2500);
+  });
+});
+$("download-doc").addEventListener("click",function(){
+  var sme=(path==="sme");
+  var fname=(activeDoc==="readme")?"README.md":(sme?"COMPANY.md":"CV.md");
+  var blob=new Blob([$("doc-text").value],{type:"text/markdown;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=fname;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+});
+$("copy-username").addEventListener("click",function(){
+  copyText(val("f-username")||"your-username",null);
+});
+
+/* ---------- help links: public info only ---------- */
+function updateHelpLinks(){
+  var t=T[lang], u=val("f-username");
+  var msg=t.helpMsg(u);
+  if(docs.readme) msg+="\n\n"+docs.readme;
+  $("help-wa").href="https://wa.me/85298993329?text="+encodeURIComponent(msg);
+  var subject=(lang==="zh"?"請檢視我的公開 GitHub 檔案草稿":"Please review my public GitHub profile draft");
+  $("help-mail").href="mailto:aimproasia20@gmail.com?subject="+encodeURIComponent(subject)+
+    "&body="+encodeURIComponent(msg);
+}
+
+applyLang();
+syncUsername();
+buildNav();
+})();
+</script>
+</body>
+</html>
